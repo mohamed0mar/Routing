@@ -1,0 +1,18 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+
+@baseUrl = https://localhost:7104
+
+
+### Get all produects from Endpoint
+GET {{baseUrl}}/products/all
+
+
+### Get all produects from minimal API Endpoint
+GET {{baseUrl}}/products/1
+
+
+### Get all endpoint name
+GET {{baseUrl}}/date/2025-10-20
+
+### Get User
+GET {{baseUrl}}/users/10
