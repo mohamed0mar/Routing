@@ -7,6 +7,7 @@ namespace Routing.Controllers
     [Route("[controller]")]
     public class ProductsController : ControllerBase
     {
+        //[HttpGet("all/{id:int}")] //for constrains
         [HttpGet("all")]
         public IActionResult GetAllProducts()
         {

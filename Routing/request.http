@@ -8,11 +8,34 @@ GET {{baseUrl}}/products/all
 
 
 ### Get all produects from minimal API Endpoint
-GET {{baseUrl}}/products/1
+GET {{baseUrl}}/products/all
 
 
 ### Get all endpoint name
 GET {{baseUrl}}/date/2025-10-20
 
 ### Get User
-GET {{baseUrl}}/users/10
+GET {{baseUrl}}/route-Table
+
+### route constrains 
+GET {{baseUrl}}/integer/14
+
+### route constrains 
+GET {{baseUrl}}/citizen/29805141301238
+
+
+### route custom constrains 
+GET {{baseUrl}}/cheeckMonth/100
+
+### route custom constrains 
+GET {{baseUrl}}/cheeckDay/100
+
+### route custom Even Number  
+GET {{baseUrl}}/cheeckEvenNumber/50
+
+### route custom Even Number  
+GET {{baseUrl}}/cheeckStartWithUpper/omar
+
+
+### Linke Generator 
+GET {{baseUrl}}/order/100

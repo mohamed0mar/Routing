@@ -1,3 +1,6 @@
+using Routing.Constraints;
+using System.Runtime.InteropServices;
+
 namespace Routing
 {
     public class Program
@@ -6,14 +9,38 @@ namespace Routing
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            #region Custom Route Constraints
+
+            //builder.Services.AddRouting(option =>
+            //{
+            //    option.ConstraintMap.Add("monthValue", typeof(MonthRouteConstraints));
+            //});
+
+
+            //builder.Services.AddRouting(option =>
+            //{
+            //    option.ConstraintMap.Add("dayValue", typeof(DayRouteConstraints));
+            //});
+
+
+            //builder.Services.AddRouting(option =>
+            //{
+            //    option.ConstraintMap.Add("evenNumber", typeof(EvenNumberRouteConstrains));
+            //});
+
+            //builder.Services.AddRouting(option =>
+            //{
+            //     option.ConstraintMap.Add("upper", typeof(UppercaseRouteConstraints));
+            //}); 
+            #endregion
 
             //builder.Services.AddControllers();
 
             var app = builder.Build();
 
             #region Routing Basics
-            //Routing : A Core Commponent of ASP.NET Core
-            //Routing : Is A part of framework that responsible for matching incoming HTTP requests to endpoints
+            //Routing   : A Core Commponent of ASP.NET Core
+            //Routing   : Is A part of framework that responsible for matching incoming HTTP requests to endpoints
             //Endpoints : its the final destination for the request to be processed
 
             /// http request [GET/Products]=====>Routing[will choose the endpoint to execute it] =====> Endpoint [minimal api,controller based api]
@@ -31,14 +58,15 @@ namespace Routing
             //});
 
 
+
+
             //This Mininmal API endpoint to get the endpoint Name
 
-            //app.MapGet("/route-table", (IServiceProvider sp) =>
+            //app.MapGet("/route-Table", (IServiceProvider sp) =>
             //{
-            //    //Get The Routing Table [all endpoint ]
-            //    var endpoint = sp.GetRequiredService<EndpointDataSource>()
-            //    .Endpoints.Select(ep => ep.DisplayName);
-            //    return Results.Ok(endpoint);
+            //    var endpoints = sp.GetRequiredService<EndpointDataSource>()
+            //    .Endpoints.Select(ep=>ep.DisplayName);
+            //    return endpoints;
             //});
 
 
@@ -48,8 +76,7 @@ namespace Routing
 
             #region Request Matching & Execution
 
-            //if you will use [UseEndpoints] you should use [app.UseRouting();] with is 
-            //or you can use top level routing 
+
 
             //top level routing 
             #region top level routing
@@ -67,20 +94,21 @@ namespace Routing
             #endregion
 
             #region Request Matching & Execution
+            //if you will use [UseEndpoints] you should use [app.UseRouting();] with is 
+            //or you can use top level routing 
+
             //app.UseRouting();
-
-
             //app.UseEndpoints(ep =>
             //{
             //    ep.MapControllers();
-            //   var products = new[]
-            //   {
+            //    var products = new[]
+            //    {
             //        new { Id = 1, Name = "Product 1",},
             //        new { Id = 2, Name = "Product 2",},
             //        new { Id = 3, Name = "Product 3",}
             //    };
             //    Results.Ok(products);
-            //}); 
+            //});
             #endregion
 
             //app.MapControllers();
@@ -91,7 +119,7 @@ namespace Routing
             #region UseRouting Order Matters
 
             #region Case 01
-            //In This Case :
+            //In This Case : [Minimal Api Not Controller base api ]
             ///I will Send http request [products minimal api] this request will
             ///1. web service will take this http request and convert to httpcontext 
             ///2. this httpcontext will move actoce middlewar one be one 
@@ -131,6 +159,12 @@ namespace Routing
             //    };
             //    return Results.Ok(products);
             //});
+
+            //if controlller base api we should use 
+            //builder.Services.AddControllers(); 
+            //app.UseControllers();
+
+
 
             #endregion
 
@@ -197,6 +231,84 @@ namespace Routing
 
             //Option Value 
             //app.MapGet("/users/{id?}", (int? id) => id is null ? "All Users" : $"User With Id : {id}");
+
+            #endregion
+
+            #region Route Constraints
+            // Route constrints: Run After the route match is found 
+            //for inpout validation 404 not found
+            #region Build-In Constrints
+
+            //app.MapGet("/integer/{id:int}", (int id) => $"integer: {id}");
+
+
+            ////app.MapGet("/string/{name:string}", (string name) => $"integer: {name}");
+
+            //app.MapGet("/product/{id:int}", (int id) => $"Product Id: {id}");
+            //app.MapGet("/date/{date:datetime}", (DateTime date) => $"Date: {date}");
+            //app.MapGet("/username/{name:minlength(3)}", (string name) => $"Name: {name}");
+
+
+            //app.MapGet("/citizen/{ssn:regex(^[23][0-9]{{13}}$)}", (string ssn) =>
+            //{
+            //    return Results.Ok($"Egyptian SSN: {ssn}");
+            //}); 
+            #endregion
+
+
+            #region Custom Route Constraints
+
+            //app.MapGet("/cheeckMonth/{month:monthValue}", (int month) => $"Month Value {month}");
+
+            //app.MapGet("/cheeckDay/{day:dayvalue}", (int day) => $"Day Value {day}");
+
+            //app.MapGet("/cheeckEvenNumber/{number:evenNumber}", (int number) => $"Even Number {number}");
+
+            //app.MapGet("/cheeckStartWithUpper/{name:upper}", (string name) => $"the Name Start With Upper Case {name}");
+
+            #endregion
+
+            #endregion
+
+            #region Link Generators
+            //URL Generation : is the process od dynamically creating URLS based on endpoint meatadata and route values
+
+
+            //app.MapGet("/Order/{id:int}", (int id,LinkGenerator link,HttpContext context) =>
+            //{
+            //    var editUrl = link.GetUriByName(
+            //        "EditOrder",
+            //        new { id },
+            //        context.Request.Scheme,
+            //        context.Request.Host
+            //        );
+
+            //    return Results.Ok(new
+            //    {
+            //        id=id,
+            //        status="Pending",
+            //        _links = new
+            //        {
+            //            self= new { href = context.Request.Path },
+            //            edit=new { href = editUrl,Method="PUT" }
+            //        }
+            //    });
+            //});
+
+            //app.MapPut("/Order/{id:int}", (int id) =>
+            //{
+            //    //Order Is Update
+
+            //    return Results.NoContent();
+            //}).WithName("EditOrder");
+
+            #endregion
+
+            #region Parameter Transformers
+
+
+
+
 
             #endregion
 
